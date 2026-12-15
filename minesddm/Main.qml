@@ -146,6 +146,7 @@ Rectangle {
 
             UsernameTextField {
                 id: usernameTextField
+                KeyNavigation.tab: passwordTextField
 
                 placeholderText: formatter.formatString(config.usernamePlaceholder)
                 text: userModel.lastUser
@@ -169,6 +170,7 @@ Rectangle {
 
             PasswordTextField {
                 id: passwordTextField
+                KeyNavigation.tab: sessionButton
 
                 placeholderText: formatter.formatString(config.passwordPlaceholder)
                 focus: true
@@ -189,9 +191,18 @@ Rectangle {
             spacing: config.labelFieldSpacing
 
             CustomButton {
+                id: sessionButton
+                KeyNavigation.tab: loginButton
+
                 text: formatter.formatString(config.textSessionButton)
-                onCustomClicked: {
-                    sessionHandler.sessionIndex = (sessionHandler.sessionIndex + 1) % sessionHandler.sessions.count;
+                enabled: sessionHandler.sessions.count > 0
+                Keys.onLeftPressed: cycleSession(-1)
+                Keys.onRightPressed: cycleSession(1)
+                onCustomClicked: cycleSession(1)
+
+                function cycleSession(step) {
+                    const count = sessionHandler.sessions.count;
+                    sessionHandler.sessionIndex = (sessionHandler.sessionIndex + step + count) % count;
                 }
 
                 anchors {
@@ -224,6 +235,7 @@ Rectangle {
         // Login button
         CustomButton {
             id: loginButton
+            KeyNavigation.tab: actionButton
 
             text: formatter.formatString(config.textLoginButton)
             enabled: usernameTextField.text !== "" && passwordTextField.getPassword() !== ""
@@ -238,6 +250,9 @@ Rectangle {
 
         // Do Action button
         CustomButton {
+            id: actionButton
+            KeyNavigation.tab: cycleButton
+
             text: formatter.formatString(root.actionMap[root.actionKeys[root.currentActionIndex]].text)
             enabled: root.actionMap[root.actionKeys[root.currentActionIndex]].enabled
             onCustomClicked: {
@@ -250,10 +265,18 @@ Rectangle {
 
         // Action selector button
         CustomButton {
+            id: cycleButton
+            KeyNavigation.tab: usernameTextField
+
             text: formatter.formatString(config.textCycleButton)
             width: config.itemHeight
-            onCustomClicked: {
-                root.currentActionIndex = (root.currentActionIndex + 1) % root.actionKeys.length;
+            Keys.onLeftPressed: cycleAction(-1)
+            Keys.onRightPressed: cycleAction(1)
+            onCustomClicked: cycleAction(1)
+
+            function cycleAction(step) {
+                const count = root.actionKeys.length;
+                root.currentActionIndex = (root.currentActionIndex + step + count) % count;
             }
             // Override the default images for this specific button instance
             backgroundSource: "../images/small_button_background.png"

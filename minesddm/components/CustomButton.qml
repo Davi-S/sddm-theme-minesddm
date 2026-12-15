@@ -14,13 +14,22 @@ Button {
     height: config.itemHeight
     enabled: true
     hoverEnabled: true
+    focusPolicy: Qt.StrongFocus
+    Keys.onReturnPressed: event => {
+        if (!event.isAutoRepeat)
+            customButton.clicked();
+    }
+    Keys.onEnterPressed: event => {
+        if (!event.isAutoRepeat)
+            customButton.clicked();
+    }
     onClicked: {
         customButton.customClicked();
     }
     states: [
         State {
             name: "hovered"
-            when: customButton.hovered
+            when: customButton.enabled && (customButton.hovered || customButton.visualFocus)
 
             PropertyChanges {
                 target: customButtonBackground
@@ -95,6 +104,15 @@ Button {
             pixelSize: config.fontPixelSize
         }
 
+    }
+
+    // Distinguish keyboard focus even when the pointer rests on another button.
+    Rectangle {
+        anchors.fill: parent
+        color: "transparent"
+        border.color: config.lightText
+        border.width: config.labelBorderWidth
+        visible: customButton.visualFocus
     }
 
     background: Image {

@@ -5,7 +5,7 @@ Rectangle {
     color: "black"
 
     border {
-        color: config.darkText
+        color: parent.activeFocus ? config.lightText : config.darkText
         width: config.labelBorderWidth
     }
 
