@@ -5,6 +5,12 @@ MineSDDM is a custom theme for [SDDM](https://wiki.archlinux.org/title/SDDM) ins
 ![Preview of the MinesDDM theme](screenshots/minesddm_preview_3.png)
 ---
 
+## Keyboard controls
+
+The password field starts focused. Press **Tab** to reach the session selector, then **Left** or **Right** to change sessions. Press **Shift+Tab** to return to the password field and **Enter** to log in.
+
+Use **Tab** and **Shift+Tab** to move between enabled controls. **Space** or **Enter** activates the focused button. To change the power action, focus the small **→** button and use **Left** or **Right**. Activating the named power button executes that action immediately.
+
 ## Installation
 
 ### Prerequisites
